@@ -199,9 +199,9 @@
   function renderCancel(c){
     var n = state.term, maxN = n - 1;
     if(state.cancelAt > maxN) state.cancelAt = maxN;
-    if(state.cancelAt < 2) state.cancelAt = 2;
+    if(state.cancelAt < 1) state.cancelAt = 1;
     var N = state.cancelAt;
-    cancelSlider.min = 2; cancelSlider.max = maxN; cancelSlider.value = N;
+    cancelSlider.min = 1; cancelSlider.max = maxN; cancelSlider.value = N;
     document.getElementById('cancelAtLabel').textContent = 'Cuota ' + N + ' de ' + n;
     document.getElementById('cancelMaxScale').textContent = 'Cuota ' + maxN;
     var termOpt = TERM_OPTIONS.filter(function(t){ return t.m === n; })[0];
