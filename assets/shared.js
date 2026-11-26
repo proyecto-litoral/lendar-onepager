@@ -3,10 +3,12 @@
   "use strict";
 
   var ESCRIBANIAS = [
-    {city:"Santa Fe", name:"Escribanía Culzoni & Zanetta", address:"San Martin 3262, Santa Fe", email:"escribaniaculzoni@gmail.com", offices:["Remax Santa Fe Capital","Remax Fortaleza (Esperanza)","Remax Conquista (Reconquista)"]},
+    {city:"Santa Fe", name:"Escribanía Culzoni & Zanetta", address:"San Martin 3262, Santa Fe", email:"escribaniaculzoni@gmail.com", offices:["Remax Santa Fe Capital","Remax Fortaleza (Esperanza)"]},
     {city:"Rafaela", name:"Escribanía Eguiazu", address:"Moreno 240, Rafaela", email:"hipotecas@escribaniaeguiazu.com.ar", offices:["Remax Confianza (Rafaela)"]},
-    {city:"Rosario I", name:"Escribanía Alegre", address:"Córdoba 1438 Piso 2, Of. 01, Rosario", email:"escribaniaalegre@gmail.com", offices:["Remax Forum","Remax Terra","Remax Select","Remax Colonial","Remax Tendencia","Remax Flor"]},
+    {city:"Rosario I", name:"Escribanía Alegre", address:"Córdoba 1438 Piso 2, Of. 01, Rosario", email:"escribaniaalegre@gmail.com", offices:["Remax Forum","Remax Terra","Remax Select","Remax Colonial","Remax Flor"]},
     {city:"Rosario II", name:"Verónica Ferreyra", address:"San Martín 647, Piso 5, Rosario", email:"escribanaferreyra@gmail.com", offices:["Remax Exclusivo","Remax Vip"]},
+    {city:"Venado Tuerto", name:"Escribanía Compagnucci", address:"San Martín 381, Venado Tuerto", email:"escribaniaec@gmail.com", offices:["Remax Tendencia (Venado Tuerto)"]},
+    {city:"Reconquista", name:"Escribanía Daran", address:"Presidente Roca 922, Reconquista", email:"escribaniadaran@gmail.com", offices:["Remax Conquista (Reconquista)"]},
     {city:"Paraná", name:"Escribanía Quinodoz", address:"San Martín 228, Paraná", email:"escribaniaquinodoz@gmail.com", offices:["Remax Por Más (Paraná)"]}
   ];
 
