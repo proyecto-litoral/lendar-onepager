@@ -7,7 +7,7 @@
   var FLOW_STEPS = [
     {title:"Solicitá tu préstamo online", duration:"Instantáneo", description:"Te registrás, simulás tu préstamo y completás el formulario con tus datos. Te contactamos por teléfono en 1 a 3 días hábiles."},
     {title:"Reuní y enviá la documentación", duration:"A tu ritmo", description:"DNI, recibos de sueldo o facturación, escritura, impuesto inmobiliario y reserva de compraventa o ACM del gestor REMAX."},
-    {title:"Aprobación y firma del contrato", duration:"Hasta 7 días hábiles", description:"Validamos tu capacidad crediticia y la propiedad, y firmás el contrato digital con Lendar, comprometiéndote a tomar el préstamo."},
+    {title:"Aprobación y firma del contrato", duration:"Hasta 72 hs", description:"Validamos tu capacidad crediticia y la propiedad, y firmás el contrato digital con Lendar, comprometiéndote a tomar el préstamo."},
     {title:"Escribanía, firma e hipoteca", duration:"15 a 45 días, según documentación del inmueble", description:"La escribanía revisa la documentación y el estado registral de la propiedad. Con el mutuo firmado, el inversor te presta el dinero y se constituye la hipoteca."},
     {title:"Pagá tus cuotas y listo", duration:"Todo el plazo", description:"Pagás una cuota fija en dólares al inversor cada mes, en efectivo o transferencia según lo acordado antes de la firma."}
   ];
