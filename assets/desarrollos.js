@@ -1,7 +1,7 @@
 /* Lendar — línea para desarrollos terminados: simulador (hasta 40%, 60 meses, 13,5% TNA) */
 (function(){
   "use strict";
-  var MAX_LTV = 0.40, TERM = 60, RATE = 0.135, FEE = 0.05 * 1.21, MAX_DTI = 0.40, IVA = 0.21;
+  var MAX_LTV = 0.40, TERM = 60, RATE = 0.135, FEE = 0.05 * 1.21, IVA = 0.21;
   var MIN_LOAN = 10000, MAX_LOAN = 180000;
   function $(id){ return document.getElementById(id); }
   function fmt(n){ return Math.round(n).toLocaleString('es-AR', {useGrouping:'always'}); }
@@ -32,7 +32,6 @@
     $('ltvLoanPct').textContent = Math.round(amount / value * 100) + '%';
     $('ownAmount').textContent = 'USD ' + fmt(value - amount);
     $('factPrincipal').textContent = 'USD ' + fmt(c.principal);
-    $('factIncome').textContent = 'USD ' + fmt(c.max / MAX_DTI);
     $('resultPayment').innerHTML = vuyp.checked
       ? fmt(c.base) + '<span class="unit">USD / mes</span>'
       : '<span class="range-word">entre</span> ' + fmt(c.min) + ' <span class="range-word">y</span> ' + fmt(c.max) + '<span class="unit">USD / mes</span>';
