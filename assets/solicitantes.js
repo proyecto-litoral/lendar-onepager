@@ -39,12 +39,12 @@
     }
   ];
 
-  var state = { role:"solicitante", loanAmount:25000, propertyValue:75000, term:60, vuyp:true, cancelAt:24 };
+  var state = { role:"solicitante", loanAmount:25000, propertyValue:75000, term:60, cancelAt:24 };
 
   function fmt(n){ return Math.round(n).toLocaleString('es-AR'); }
 
   function calc(){
-    var loanAmount = state.loanAmount, propertyValue = state.propertyValue, n = state.term, vuyp = state.vuyp;
+    var loanAmount = state.loanAmount, propertyValue = state.propertyValue, n = state.term;
     var ltv = (loanAmount/propertyValue)*100;
 
     var feeSolUSD = loanAmount * ((5.0*1.21)/100);
@@ -60,8 +60,7 @@
       var principal = Math.min(balance, monthly-interest);
       balance = Math.max(0, balance-principal);
       totalInterest += interest;
-      var iva = vuyp ? 0 : interest*0.21;
-      schedule.push({period:p, principal:principal, interest:interest, iva:iva, payment:monthly+iva, balance:balance});
+      schedule.push({period:p, principal:principal, interest:interest, payment:monthly, balance:balance});
     }
     var totalReturned = 0, minP = Infinity, maxP = -Infinity;
     schedule.forEach(function(r){ totalReturned += r.payment; if(r.payment<minP) minP=r.payment; if(r.payment>maxP) maxP=r.payment; });
@@ -99,7 +98,6 @@
   // ---- Calculator ----
   var propSlider = document.getElementById('propSlider');
   var loanSlider = document.getElementById('loanSlider');
-  var vuypCheck = document.getElementById('vuypCheck');
   var termGrid = document.getElementById('termGrid');
   TERM_OPTIONS.forEach(function(t){
     var btn = document.createElement('button');
@@ -131,12 +129,10 @@
   loanSlider.addEventListener('input', function(){ setLoan(parseInt(loanSlider.value, 10)); });
   L.quickChips(loanQuick, [25000, 50000, 100000, 150000], setLoan);
 
-  vuypCheck.addEventListener('change', function(){ state.vuyp = vuypCheck.checked; renderCalc(); });
 
   function renderCalc(){
     propSlider.value = state.propertyValue;
     loanSlider.value = state.loanAmount;
-    vuypCheck.checked = state.vuyp;
 
     L.setAmount(propInput, state.propertyValue);
     L.setAmount(loanInput, state.loanAmount);
@@ -154,13 +150,8 @@
 
     var resultPayment = document.getElementById('resultPayment');
     var resultSub = document.getElementById('resultSub');
-    if(state.vuyp){
-      resultPayment.innerHTML = fmt(c.monthly)+'<span class="unit">USD / mes</span>';
-      resultSub.textContent = '';
-    } else {
-      resultPayment.innerHTML = '<span class="range-word">entre</span> '+fmt(c.minP)+' <span class="range-word">y</span> '+fmt(c.maxP)+'<span class="unit">USD / mes</span>';
-      resultSub.textContent = 'El préstamo tributa IVA sobre los intereses';
-    }
+    resultPayment.innerHTML = fmt(c.monthly)+'<span class="unit">USD / mes</span>';
+    resultSub.textContent = 'Estimación para vivienda única y permanente';
 
     // Resumen visual (solo muestra datos ya calculados)
     var ltvPct = Math.min(100, c.ltv);
@@ -182,7 +173,6 @@
       return '<tr><td class="c-period">'+r.period+'</td>'+
         '<td class="c-amort">'+fmt(r.principal)+'</td>'+
         '<td class="c-int">'+fmt(r.interest)+'</td>'+
-        '<td class="c-iva">'+fmt(r.iva)+'</td>'+
         '<td class="c-payment">'+fmt(r.payment)+'</td>'+
         '<td class="c-balance">'+fmt(r.balance)+'</td></tr>';
     });
@@ -206,13 +196,13 @@
     document.getElementById('cancelMaxScale').textContent = 'Cuota ' + maxN;
     var termOpt = TERM_OPTIONS.filter(function(t){ return t.m === n; })[0];
     document.getElementById('cancelBasis').innerHTML =
-      '<strong>Este cálculo es para el préstamo que simulaste arriba:</strong> ' + fmt(state.loanAmount) + ' USD solicitados + ' + fmt(c.feeSolUSD) + ' USD de comisión Lendar (5% + IVA) = <strong>' + fmt(c.financedPrincipal) + ' USD de préstamo total</strong>, a ' + (termOpt ? termOpt.years : n + ' meses') + ' (' + n + ' cuotas, ' + pctLabel(termRateFor(n)) + ' TNA). Si cambiás el monto o el plazo arriba, esto se actualiza.';
+      '<strong>Este cálculo es para el préstamo que simulaste arriba:</strong> ' + fmt(state.loanAmount) + ' USD solicitados + ' + fmt(c.feeSolUSD) + ' USD de comisión Lendar = <strong>' + fmt(c.financedPrincipal) + ' USD de préstamo total</strong>, a ' + (termOpt ? termOpt.years : n + ' meses') + ' (' + n + ' cuotas, ' + pctLabel(termRateFor(n)) + ' TNA). Si cambiás el monto o el plazo arriba, esto se actualiza.';
 
     var capital = c.schedule[N-1].balance;
     var penalty = capital * CANCEL_PENALTY;
     var total = capital + penalty;
     var interestSaved = 0;
-    for(var k = N; k < c.schedule.length; k++){ interestSaved += c.schedule[k].interest + c.schedule[k].iva; }
+    for(var k = N; k < c.schedule.length; k++){ interestSaved += c.schedule[k].interest; }
 
     document.getElementById('cancelResult').innerHTML =
       '<div class="fee-row"><span>Capital que te queda por pagar</span><strong>' + fmt(capital) + ' USD</strong></div>' +
