@@ -20,6 +20,15 @@
 <link rel="stylesheet" href="../assets/style.css?v=20261027">
 <meta name="robots" content="noindex, nofollow" />
 <style>
+.dt-cmp{table-layout:fixed;text-align:left;font-size:15.5px;line-height:1.4;}
+.dt-cmp th,.dt-cmp td{padding:13px 12px;white-space:normal;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:break-word;}
+.dt-cmp thead th{position:static;background:transparent;color:var(--charcoal);font-weight:700;}
+.dt-cmp thead th:last-child{color:var(--purple);font-weight:800;}
+.dt-cmp tbody th{font-weight:700;color:var(--charcoal);}
+.dt-cmp td:last-child{color:var(--ink);font-weight:700;background:var(--purple-tint);}
+.dt-cmp tbody tr:hover{background:transparent;}
+.dt-cmp thead th:first-child{width:26%;}
+@media(max-width:480px){.dt-cmp{font-size:13.5px;}.dt-cmp th,.dt-cmp td{padding:11px 6px;}.dt-cmp thead th:first-child{width:29%;}.dt-cmp tbody th{padding-left:0;}}
 .dt-h{font-size:18px;font-weight:800;color:var(--purple);margin:0 0 10px;}
 .dt-list{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.55;}
 .dt-list li{position:relative;padding:0 0 10px 26px;}
@@ -57,9 +66,31 @@
   </div>
 </section>
 <div class="stats"><div class="wrap stats-in"><div class="stat"><b>40%</b><span>es lo máximo que financiamos del valor de la reserva</span></div><div class="stat"><b>5 años</b><span>con cuota fija en dólares</span></div><div class="stat"><b>120 días</b><span>aproximados desde la solicitud para poder escriturar</span></div></div></div>
-<nav class="chips" aria-label="Secciones de la página"><div class="wrap chips-in"><a href="#simulador">Simulador</a><a href="#condiciones">Condiciones</a><a href="#unidades">Qué unidades</a><a href="#ventajas">Para qué te sirve</a><a href="#operacion">Cómo se firma</a><a href="#brokers">Brokers</a></div></nav>
+<nav class="chips" aria-label="Secciones de la página"><div class="wrap chips-in"><a href="#que-cambia">Qué cambia</a><a href="#simulador">Simulador</a><a href="#condiciones">Condiciones</a><a href="#unidades">Qué unidades</a><a href="#ventajas">Para qué te sirve</a><a href="#operacion">Cómo se firma</a><a href="#brokers">Brokers</a></div></nav>
 
 <main class="page">
+
+  <section class="sec" id="que-cambia">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">En 20 segundos</span>
+        <h2>¿Qué cambia con un Lendar común?</h2>
+      </div>
+      <div class="sec-card">
+        <table class="dt-cmp">
+          <thead><tr><th></th><th>Lendar común</th><th>Desarrollos</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Financia</th><td>Hasta el 35%</td><td>Hasta el 40%</td></tr>
+            <tr><th scope="row">Plazo</th><td>De 1 a 5 años</td><td>Solo 5 años</td></tr>
+            <tr><th scope="row">Tasa anual</th><td>9,5% a 13,5%, según el plazo</td><td>13,5%</td></tr>
+            <tr><th scope="row">Propiedad</th><td>Usada o nueva</td><td>Solo a estrenar, en desarrollos terminados</td></tr>
+            <tr><th scope="row">Escribanía</th><td>La de Lendar</td><td>En primera escritura, se suma la del desarrollador</td></tr>
+          </tbody>
+        </table>
+        <div class="fee-foot"><strong>Lo que no cambia:</strong> cuota en dólares, comisión del 5% + IVA dentro del préstamo, mínimo de USD 10.000 y garantía hipotecaria.</div>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="simulador">
     <div class="wrap">
